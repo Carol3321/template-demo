@@ -1,0 +1,28 @@
+{
+ "photos": [
+  {
+   "id": "photo001",
+   "src": "clipboard-2026-12-11T11-35-48-296Z-330ab280.jpg",
+   "orig": "orig/photo001.jpg",
+   "full": "full/photo001.webp",
+   "mid": "mid/photo001.webp",
+   "thumb": "thumb/photo001.webp",
+   "w": 1600,
+   "h": 2133,
+   "thumbW": 384,
+   "thumbH": 512
+  },
+  {
+   "id": "photo002",
+   "src": "clipboard-2026-12-11T11-35-48-300Z-4da0d3d1.jpg",
+   "orig": "orig/photo002.jpg",
+   "full": "full/photo002.webp",
+   "mid": "mid/photo002.webp",
+   "thumb": "thumb/photo002.webp",
+   "w": 1600,
+   "h": 1781,
+   "thumbW": 460,
+   "thumbH": 512
+  }
+ ]
+}
