@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- 微信检测留给外层 index.html：这一页是它 iframe 里的内容，
-     在这里跳转会整个把 iframe 换成提示页，反而坏掉 -->
+<script>
+  // 微信内置浏览器通常拿不到摄像头权限，先转到提示页，别让人看到"手势不可用"以为坏了
+  if (/MicroMessenger/i.test(navigator.userAgent)) location.replace('open-in-browser.html');
+</script>
 <script>
   // 引擎的两个大文件（wasm 8.7MB + 模型 7.8MB）在这里就发起请求：
   // 这段跑在主脚本之前，既不耽误页面渲染，又让两份文件真正同时下载
@@ -181,7 +183,7 @@ h1 .emoji {
  z-index: 20;
  /* 给左下角的教程按钮组让出位置：左右各留一条安全带，
     超长文案（模型加载/摄像头报错）在窄屏上折行，绝不压住左边的小字 */
- max-width: calc(100vw - var(--left-gutter, 425px) * 2);
+ max-width: calc(100vw - var(--left-gutter, 340px) * 2);
  box-sizing: border-box;
  width: max-content;   /* 居中定位时默认只有半屏可用宽，这里放开成按内容撑开 */
  display: flex; align-items: center; gap: 10px;
@@ -373,7 +375,7 @@ h1 .emoji {
 @media (max-width: 1500px) and (min-width: 1301px) {
  #gesture-hint {
   font-size: 11px; letter-spacing: 1px; padding: 8px 16px; gap: 8px;
-  --left-gutter: 400px;
+  --left-gutter: 310px;
  }
  .upload-wrapper { gap: 12px; }
  .upload-wrapper .hint-text { font-size: 9px; letter-spacing: 0.5px; }
@@ -383,10 +385,10 @@ h1 .emoji {
    先把快捷键小字收起来，只保留教程按钮，避免文字压字 */
 @media (max-width: 1300px) and (min-width: 821px) {
  .upload-wrapper .hint-text { display: none; }
- .upload-wrapper { gap: 8px; }
+ .upload-wrapper { gap: 0; }
  #gesture-hint {
   font-size: 11px; letter-spacing: 1px; padding: 8px 16px; gap: 8px;
-  --left-gutter: 240px;
+  --left-gutter: 160px;
  }
 }
 
@@ -410,7 +412,6 @@ h1 .emoji {
   font-size: 10px; padding: 8px 10px;
  }
 }
-
 </style>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Cinzel:wght@400;700&display=swap">
 </head>
@@ -429,7 +430,7 @@ h1 .emoji {
 
  <div class="upload-wrapper">
  <button id="tutorial-btn" class="upload-btn ghost" type="button">手势教程</button>
- <div class="hint-text">H 隐藏 · T 教程 · G 调试</div>
+ <div class="hint-text">H 隐藏按钮 · T 手势教程 · G 调试面板</div>
  </div>
 </div>
 
@@ -523,7 +524,7 @@ h1 .emoji {
  </div>
 </div>
 
-<script type="module" src="assets/bundle.js"></script>
+<script type="module" src="assets/bundle.js?v=20261211c"></script>
 <script>
 // ---------------- 手势教程 ----------------
 (() => {
@@ -577,6 +578,5 @@ h1 .emoji {
   }, 500);
 })();
 </script>
-
 </body>
 </html>
